@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تسابيح AI | د. مختار الحسانين</title>
+    
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/3d-fluency/180/beads.png">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/3d-fluency/192/beads.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* سيتم تحديث الألوان عبر الجافاسكريبت */
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            --accent-color: #00d2ff;
+            --accent-glow: rgba(0, 210, 255, 0.4);
+            --text-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --card-radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- طبقة حماية العين --- */
+        .eye-shield-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 160, 0, 0.15);
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            mix-blend-mode: multiply;
+        }
+        .eye-shield-layer.active { opacity: 1; }
+
+        /* --- الخلفية الجمالية --- */
+        .ambient-bg {
+            position: absolute; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none;
+        }
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4;
+            animation: floatOrb 20s infinite ease-in-out;
+        }
+        .orb-1 { width: 300px; height: 300px; background: var(--accent-color); top: -50px; left: -50px; }
+        .orb-2 { width: 200px; height: 200px; background: #9b59b6; bottom: -50px; right: -50px; animation-delay: -5s; }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 50px); }
+        }
+
+        /* --- الواجهة الرئيسية --- */
+        .app-container {
+            position: relative; z-index: 10; height: 100%;
+            display: flex; flex-direction: column; padding: 20px;
+        }
+
+        /* الرأس */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 0; margin-bottom: 20px;
+        }
+        .brand {
+            display: flex; flex-direction: column;
+        }
+        .brand-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+        .brand-subtitle { font-family: 'Amiri', serif; font-size: 0.9rem; opacity: 0.7; }
+        
+        .header-icons { display: flex; gap: 15px; background: var(--glass-bg); padding: 8px 15px; border-radius: 50px; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+        .icon-btn { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; opacity: 0.8; transition: 0.3s; }
+        .icon-btn:hover { opacity: 1; transform: scale(1.1); }
+        .icon-btn.active { color: #f1c40f; opacity: 1; }
+
+        /* منطقة العداد (AI Aura) */
+        .dhikr-area {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; position: relative;
+        }
+
+        .dhikr-text {
+            font-family: 'Amiri', serif; font-size: 2.8rem; font-weight: 700;
+            text-align: center; margin-bottom: 40px; text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            min-height: 100px; display: flex; align-items: center; justify-content: center;
+            line-height: 1.3;
+        }
+
+        /* دائرة العداد المتطورة */
+        .counter-wrapper {
+            position: relative; width: 280px; height: 280px;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; -webkit-tap-highlight-color: transparent;
+        }
+
+        /* الهالة المشعة */
+        .ai-aura {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 30px var(--accent-glow), inset 0 0 30px var(--accent-glow);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        .counter-wrapper:active .ai-aura { transform: scale(0.95); opacity: 1; box-shadow: 0 0 50px var(--accent-color); }
+
+        .counter-number {
+            font-size: 6.5rem; font-weight: 700; color: #fff;
+            z-index: 2; font-family: 'Cairo'; text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tap-hint {
+            margin-top: 30px; font-size: 1rem; opacity: 0.6;
+            animation: pulseText 2s infinite;
+        }
+        @keyframes pulseText { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+        /* --- لوحة التحكم السفلية (زجاجية) --- */
+        .control-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--card-radius);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .stats-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-item { text-align: right; }
+        .stat-label { font-size: 0.85rem; opacity: 0.6; display: block; margin-bottom: 2px; }
+        .stat-value { font-size: 1.4rem; font-weight: 700; font-family: 'Cairo'; color: var(--accent-color); }
+
+        .actions-row { display: flex; gap: 10px; }
+        
+        .btn-reset {
+            background: rgba(231, 76, 60, 0.15); color: #ff6b6b;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            flex: 1; padding: 12px; border-radius: 12px;
+            font-family: 'Cairo'; font-weight: bold; font-size: 1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-reset:active { background: rgba(231, 76, 60, 0.3); transform: scale(0.98); }
+
+        .btn-analyze {
+            background: var(--glass-bg); color: var(--accent-color);
+            border: 1px solid var(--glass-border);
+            flex: 1; padding: 12px; border-radius: 12px;
+            font-family: 'Cairo'; font-weight: bold; font-size: 1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        /* --- القوائم (Modal) --- */
+        .menu-modal {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: #1e1e1e;
+            border-top-left-radius: 30px; border-top-right-radius: 30px;
+            padding: 25px;
+            transform: translateY(110%);
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 100; box-shadow: 0 -20px 50px rgba(0,0,0,0.5);
+            max-height: 85vh; overflow-y: auto; color: #fff;
+        }
+        .menu-modal.active { transform: translateY(0); }
+
+        .wird-item {
+            background: #2a2a2a; border-radius: 16px; padding: 5px; margin-bottom: 12px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .wird-btn {
+            background: none; border: none; color: white;
+            text-align: right; font-family: 'Cairo'; font-size: 1.1rem;
+            padding: 15px; flex: 1; cursor: pointer;
+        }
+        .wird-btn.active { color: var(--accent-color); font-weight: 800; }
+        .del-btn {
+            background: none; border: none; color: #ff6b6b; padding: 15px; cursor: pointer; font-size: 1.1rem;
+        }
+
+        /* الثيمات */
+        .themes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .theme-card {
+            height: 70px; border-radius: 14px; position: relative; cursor: pointer;
+            border: 2px solid transparent; overflow: hidden;
+        }
+        .theme-card.active { border-color: #fff; transform: scale(0.95); }
+        .theme-name {
+            position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.5);
+            font-size: 0.7rem; text-align: center; padding: 3px;
+        }
+
+        /* رسالة التحليل */
+        .analysis-popup {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
+            width: 90%; max-width: 350px; background: #222; border-radius: 20px;
+            padding: 30px; text-align: center; z-index: 200; opacity: 0; pointer-events: none;
+            transition: 0.3s; border: 1px solid var(--accent-color);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+        .analysis-popup.active { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+        
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 90; display: none; backdrop-filter: blur(5px);
+        }
+        .overlay.active { display: block; }
+
+    </style>
+</head>
+<body>
+
+    <div class="eye-shield-layer" id="eyeShieldLayer"></div>
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeMenus()"></div>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="brand">
+                <span class="brand-title">تسابيح AI</span>
+                <span class="brand-subtitle">د. مختار الحسانين</span>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="toggleEyeShield()" id="eyeBtn"><i class="fa-solid fa-eye-slash"></i></button>
+                <button class="icon-btn" onclick="toggleMenu()"><i class="fa-solid fa-layer-group"></i></button>
+            </div>
+        </div>
+
+        <div class="dhikr-area">
+            <div class="dhikr-text" id="dhikrText">سبحان الله</div>
+            
+            <div class="counter-wrapper" id="counterBtn" onclick="handleTap()">
+                <div class="ai-aura"></div>
+                <div class="counter-number" id="countDisplay">0</div>
+            </div>
+
+            <div class="tap-hint">اضغط للاستمرار في الذكر</div>
+        </div>
+
+        <div class="control-panel">
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-label">المجموع الكلي</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-item" style="text-align: left;">
+                    <span class="stat-label">الجلسة الحالية</span>
+                    <span class="stat-value" id="sessionCount">0</span>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button class="btn-analyze" onclick="showAnalysis()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> تحليل
+                </button>
+                <button class="btn-reset" onclick="resetCounter()">
+                    <i class="fa-solid fa-rotate-right"></i> تصفير
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-modal" id="menuModal">
+        <h3 style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+            <i class="fa-solid fa-list-check"></i> قائمة الأوراد
+        </h3>
+        
+        <div id="wirdList"></div>
+        
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #333;">
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <input type="text" id="newDhikrInput" placeholder="اكتب ذكراً جديداً..." style="flex:1; padding: 12px; border-radius: 10px; border:none; background:#333; color:white; font-family:'Cairo'">
+                <input type="number" id="newDhikrTarget" placeholder="العدد" style="width:70px; padding: 12px; border-radius: 10px; border:none; background:#333; color:white; font-family:'Cairo'">
+            </div>
+            <button onclick="addDhikr()" style="width:100%; padding:12px; background:var(--accent-color); color:#000; border:none; border-radius:10px; font-weight:bold; font-family:'Cairo'">إضافة ذكر +</button>
+        </div>
+
+        <h3 style="margin: 30px 0 15px 0; border-bottom: 1px solid #333; padding-bottom: 10px;">
+            <i class="fa-solid fa-palette"></i> ثيمات الألوان
+        </h3>
+        <div class="themes-grid">
+            <div class="theme-card" onclick="setTheme(0)" style="background: linear-gradient(135deg, #0f2027, #2c5364);">
+                <div class="theme-name">ليلي عميق</div>
+            </div>
+            <div class="theme-card" onclick="setTheme(1)" style="background: linear-gradient(135deg, #A3BAC3, #5d747e);">
+                <div class="theme-name">أزرق ضبابي</div>
+            </div>
+            <div class="theme-card" onclick="setTheme(2)" style="background: linear-gradient(135deg, #B2AC88, #7d785a);">
+                <div class="theme-name">أخضر ميرمية</div>
+            </div>
+            <div class="theme-card" onclick="setTheme(3)" style="background: linear-gradient(135deg, #E6E6FA, #7f7fa3);">
+                <div class="theme-name">لافندر</div>
+            </div>
+            <div class="theme-card" onclick="setTheme(4)" style="background: linear-gradient(135deg, #D2B48C, #8f6e4a);">
+                <div class="theme-name">بيج رملي</div>
+            </div>
+            <div class="theme-card" onclick="setTheme(5)" style="background: linear-gradient(135deg, #8D8D85, #4a4a44);">
+                <div class="theme-name">رمادي دافئ</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-popup" id="analysisPopup">
+        <i class="fa-solid fa-chart-line" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 20px;"></i>
+        <h3 style="margin-bottom: 10px; font-family: 'Amiri'">إحصائيات الجلسة</h3>
+        <p id="analysisText" style="color: #aaa; margin-bottom: 20px; line-height: 1.6;">...</p>
+        <button onclick="closeMenus()" style="background: var(--accent-color); color: #000; padding: 10px 30px; border: none; border-radius: 20px; font-weight: bold; cursor: pointer;">ممتاز</button>
+    </div>
+
+    <script>
+        // === البيانات ===
+        let count = 0;
+        let sessionCount = 0;
+        let total = parseInt(localStorage.getItem('totalTasabeeh')) || 0;
+        let startTime = Date.now();
+        
+        let defaultDhikrs = [
+            { t: "سبحان الله", n: 33 },
+            { t: "الحمد لله", n: 33 },
+            { t: "الله أكبر", n: 33 },
+            { t: "أستغفر الله العظيم", n: 100 },
+            { t: "لا إله إلا الله", n: 100 },
+            { t: "الصلاة على النبي", n: 100 }
+        ];
+        
+        let myDhikrs = JSON.parse(localStorage.getItem('myDhikrsV5')) || defaultDhikrs;
+        let currentDhikrIndex = 0;
+
+        const themes = [
+            { bg: "linear-gradient(135deg, #0f2027, #2c5364)", accent: "#00d2ff", text: "#fff" }, // Deep Night
+            { bg: "linear-gradient(135deg, #A3BAC3, #556b75)", accent: "#dbecef", text: "#fff" }, // Mist Blue
+            { bg: "linear-gradient(135deg, #B2AC88, #5a5640)", accent: "#e6e1c5", text: "#fff" }, // Sage Green
+            { bg: "linear-gradient(135deg, #E6E6FA, #5a5a75)", accent: "#fff0f5", text: "#fff" }, // Lavender
+            { bg: "linear-gradient(135deg, #D2B48C, #6b4c2b)", accent: "#ffe4c4", text: "#fff" }, // Beige
+            { bg: "linear-gradient(135deg, #8D8D85, #3d3d38)", accent: "#dcdcdc", text: "#fff" }  // Greige
+        ];
+
+        // === التهيئة ===
+        function init() {
+            renderDhikrs();
+            updateUI();
+            
+            // استعادة الثيم
+            let savedTheme = localStorage.getItem('themeIdx');
+            if(savedTheme) setTheme(parseInt(savedTheme));
+            
+            // استعادة درع العين
+            if(localStorage.getItem('eyeShield') === 'true') toggleEyeShield();
+        }
+
+        // === العداد ===
+        function handleTap() {
+            if (navigator.vibrate) navigator.vibrate(15);
+            
+            count++;
+            total++;
+            sessionCount++;
+            
+            // وميض الهالة
+            const aura = document.querySelector('.ai-aura');
+            aura.style.boxShadow = `0 0 60px var(--accent-color)`;
+            setTimeout(() => aura.style.boxShadow = `0 0 30px var(--accent-glow)`, 200);
+
+            // التحقق من الهدف
+            let target = myDhikrs[currentDhikrIndex].n;
+            if (target > 0 && count >= target) {
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+                count = 0; // تصفير العداد الفردي فقط
+            }
+
+            updateUI();
+            localStorage.setItem('totalTasabeeh', total);
+        }
+
+        function updateUI() {
+            document.getElementById('countDisplay').innerText = count;
+            document.getElementById('totalCount').innerText = total;
+            document.getElementById('sessionCount').innerText = sessionCount;
+            document.getElementById('dhikrText').innerText = myDhikrs[currentDhikrIndex].t;
+        }
+
+        function resetCounter() {
+            if(confirm("هل تريد تصفير العداد الحالي؟")) {
+                count = 0;
+                sessionCount = 0;
+                startTime = Date.now();
+                updateUI();
+            }
+        }
+
+        // === القوائم ===
+        function renderDhikrs() {
+            const list = document.getElementById('wirdList');
+            list.innerHTML = "";
+            myDhikrs.forEach((d, i) => {
+                let div = document.createElement('div');
+                div.className = 'wird-item';
+                div.innerHTML = `
+                    <button class="wird-btn ${i === currentDhikrIndex ? 'active' : ''}" onclick="selectDhikr(${i})">
+                        ${d.t} <span style="font-size:0.8rem; opacity:0.7; margin-right:5px">(${d.n > 0 ? d.n : '∞'})</span>
+                    </button>
+                    <button class="del-btn" onclick="deleteDhikr(${i})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function selectDhikr(i) {
+            currentDhikrIndex = i;
+            count = 0;
+            updateUI();
+            closeMenus();
+            renderDhikrs(); // لتحديث التحديد
+        }
+
+        function addDhikr() {
+            let name = document.getElementById('newDhikrInput').value;
+            let num = document.getElementById('newDhikrTarget').value;
+            if(!name) return;
+            
+            myDhikrs.push({ t: name, n: num ? parseInt(num) : 0 });
+            localStorage.setItem('myDhikrsV5', JSON.stringify(myDhikrs));
+            document.getElementById('newDhikrInput').value = "";
+            renderDhikrs();
+        }
+
+        function deleteDhikr(i) {
+            if(confirm("حذف هذا الذكر؟")) {
+                myDhikrs.splice(i, 1);
+                localStorage.setItem('myDhikrsV5', JSON.stringify(myDhikrs));
+                if(currentDhikrIndex >= myDhikrs.length) currentDhikrIndex = 0;
+                renderDhikrs();
+                updateUI();
+            }
+        }
+
+        // === المميزات الذكية ===
+        function showAnalysis() {
+            let minutes = (Date.now() - startTime) / 60000;
+            if (minutes < 0.1) minutes = 0.1;
+            let speed = Math.round(sessionCount / minutes);
+            
+            let msg = `لقد سبحت <b>${sessionCount}</b> مرة خلال هذه الجلسة.<br>`;
+            msg += `معدل سرعتك: <b>${speed}</b> تسبيحة/دقيقة.<br><br>`;
+            
+            if(speed > 60) msg += "✨ ما شاء الله، همة عالية!";
+            else msg += "🌿 قليل دائم خير من كثير منقطع.";
+            
+            document.getElementById('analysisText').innerHTML = msg;
+            document.getElementById('overlay').classList.add('active');
+            document.getElementById('analysisPopup').classList.add('active');
+        }
+
+        // === الثيمات والعين ===
+        function setTheme(i) {
+            const r = document.documentElement.style;
+            r.setProperty('--bg-gradient', themes[i].bg);
+            r.setProperty('--accent-color', themes[i].accent);
+            r.setProperty('--accent-glow', themes[i].accent + '66'); // alpha opacity
+            localStorage.setItem('themeIdx', i);
+            closeMenus();
+        }
+
+        function toggleEyeShield() {
+            const layer = document.getElementById('eyeShieldLayer');
+            layer.classList.toggle('active');
+            document.getElementById('eyeBtn').classList.toggle('active');
+            localStorage.setItem('eyeShield', layer.classList.contains('active'));
+        }
+
+        function toggleMenu() {
+            document.getElementById('menuModal').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function closeMenus() {
+            document.getElementById('menuModal').classList.remove('active');
+            document.getElementById('analysisPopup').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        init();
+    </script>
+</body>
+</html>
